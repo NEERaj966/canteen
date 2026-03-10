@@ -4,7 +4,6 @@ import { asyncHandler } from '../utills/AsyncHanddler.js'
 import { ApiError } from '../utills/ApiError.js'
 import { ApiResponse } from '../utills/ApiResponse.js'
 import { blackListTokenModel } from '../Models/BlackListToken.js'
-import jwt from 'jsonwebtoken'
 import mongoose from 'mongoose'
 import crypto from 'crypto'
 import { OAuth2Client } from 'google-auth-library'
@@ -87,9 +86,6 @@ const loginUser = asyncHandler(async (req, res) =>{
 
     const {email, password} = req.body
 
-    console.log(email)
-
-
     if (!email) {
         throw new ApiError(400, "username or email is required")
     }
@@ -119,8 +115,6 @@ const loginUser = asyncHandler(async (req, res) =>{
    
 
     const loggedInUser = await User.findById(user._id).select("-password ")
-    console.log(loggedInUser);
-
     const options = {
         httpOnly: true,
         secure: true

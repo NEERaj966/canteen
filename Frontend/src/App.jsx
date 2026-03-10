@@ -48,6 +48,14 @@ const App = () => {
           }
         />
         <Route
+          path="/admin/menu"
+          element={
+            <AdminProtectedWrapper>
+              <AdminHome />
+            </AdminProtectedWrapper>
+          }
+        />
+        <Route
           path="/admin/orders"
           element={
             <AdminProtectedWrapper>

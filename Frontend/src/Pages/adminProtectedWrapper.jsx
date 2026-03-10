@@ -25,15 +25,14 @@ const AdminProtectedWrapper = ({ children }) => {
       .then((response) => {
         if (response.status === 200) {
           setAdmin(response.data?.data ?? null)
-          setIsLoading(false)
         }
       })
       .catch((err) => {
         console.log(err)
         localStorage.removeItem('adminToken')
-        setIsLoading(false)
         navigate('/admin/login')
       })
+      .finally(() => setIsLoading(false))
   }, [token, navigate, setAdmin])
 
   if (isLoading) {

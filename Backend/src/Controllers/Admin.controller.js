@@ -3,8 +3,6 @@ import { asyncHandler } from '../utills/AsyncHanddler.js'
 import { ApiError } from '../utills/ApiError.js'
 import { ApiResponse } from '../utills/ApiResponse.js'
 import { blackListTokenModel } from '../Models/BlackListToken.js'
-import jwt from 'jsonwebtoken'
-import mongoose from 'mongoose'
 
 
 
@@ -39,8 +37,6 @@ const registerAdmin = asyncHandler(async (req, res) => {
     }
 
 
-
-    console.log('HELLO ADMIN CONTROLLER');
 
     const existedAdmin = await Admin.findOne({ email })
 
