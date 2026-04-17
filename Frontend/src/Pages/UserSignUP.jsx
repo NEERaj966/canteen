@@ -1,27 +1,18 @@
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { UserDataContext } from '../Context/UserContext.jsx'
+import { UserDataContext } from '../Context/UserDataContext.js'
 
 const UserSignUP = () => {
-  
-  const[fullname, setFullname] = useState('')
-  const[email, setEmail] = useState('')
-  const[password, setPassword] = useState('')
-  const[isValid, setIsValid] = useState(false)
-
-  useEffect(() => {
-    if (fullname.trim() && email.includes('@') && password.length >= 6) {
-      setIsValid(true)
-    } else {
-      setIsValid(false)
-    }
-  }, [fullname, email, password])
+  const [fullname, setFullname] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const isValid = Boolean(fullname.trim() && email.includes('@') && password.length >= 6)
 
   const navigate = useNavigate()
   const { setUser } = useContext(UserDataContext)
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!isValid) return
 
@@ -46,8 +37,7 @@ const UserSignUP = () => {
     setPassword('')
     setFullname('')
 
-    
-  };
+  }
 
   const googleButtonRef = useRef(null)
 
@@ -190,8 +180,8 @@ const UserSignUP = () => {
                 disabled={!isValid}
                 className={`w-full rounded-2xl px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 
                 ${isValid
-                ? "bg-black text-white hover:bg-gray-900"
-                : "bg-gray-300 text-gray-500 cursor-not-allowed"}
+                ? 'bg-black text-white hover:bg-gray-900'
+                : 'bg-gray-300 text-gray-500 cursor-not-allowed'}
             `}
               >
                 Create account

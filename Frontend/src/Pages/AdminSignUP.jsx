@@ -1,22 +1,14 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { AdminDataContext } from '../Context/AdminContext.jsx'
+import { AdminDataContext } from '../Context/AdminDataContext.js'
 
 const AdminSignUP = () => {
   const [fullname, setFullname] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [location, setLocation] = useState('')
-  const [isValid, setIsValid] = useState(false)
-
-  useEffect(() => {
-    if (fullname.trim() && email.includes('@gmail.com') && password.length >= 6 && location.trim()) {
-      setIsValid(true)
-    } else {
-      setIsValid(false)
-    }
-  }, [fullname, email, password, location])
+  const isValid = Boolean(fullname.trim() && email.includes('@') && password.length >= 6 && location.trim())
 
   const navigate = useNavigate()
   const { setAdmin } = useContext(AdminDataContext)

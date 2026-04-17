@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import axios from 'axios'
-import { AdminDataContext } from '../Context/AdminContext.jsx'
-import { OrderDataContext } from '../Context/OrderContext.jsx'
+import { AdminDataContext } from '../Context/AdminDataContext.js'
+import { OrderDataContext } from '../Context/OrderDataContext.js'
 import { useNavigate } from 'react-router-dom'
 
 const CardSection = ({ title = 'Popular Picks', adminMode = false, limitTopRated = null }) => {

@@ -1,8 +1,8 @@
 import React, { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { UserDataContext } from '../Context/UserContext.jsx'
-import { OrderDataContext } from '../Context/OrderContext.jsx'
+import { UserDataContext } from '../Context/UserDataContext.js'
+import { OrderDataContext } from '../Context/OrderDataContext.js'
 
 const UserNavbar = () => {
   const [userMenuOpen, setUserMenuOpen] = useState(false)

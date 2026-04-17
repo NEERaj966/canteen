@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import Footer from '../Componants/Footer'
-import { OrderDataContext } from '../Context/OrderContext.jsx'
+import { OrderDataContext } from '../Context/OrderDataContext.js'
 
 const Breakfast = () => {
   const [items, setItems] = useState([])
@@ -119,7 +119,6 @@ const Breakfast = () => {
               const roundedRating = Math.max(0, Math.min(5, Math.round(item.rating || 0)))
               const itemQuantity = Number(item.quantity ?? 0)
               const inStock = item.isAvailable !== false && itemQuantity > 0
-              const stars = '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating)
               return (
                 <article
                   key={itemId}

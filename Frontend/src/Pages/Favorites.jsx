@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import { OrderDataContext } from '../Context/OrderContext.jsx'
+import { OrderDataContext } from '../Context/OrderDataContext.js'
 
 const Favorites = () => {
   const { addToCart } = React.useContext(OrderDataContext)

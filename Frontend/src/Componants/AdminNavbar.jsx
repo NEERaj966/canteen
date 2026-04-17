@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { AdminDataContext } from '../Context/AdminContext.jsx'
+import { AdminDataContext } from '../Context/AdminDataContext.js'
 
 const AdminNavbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)

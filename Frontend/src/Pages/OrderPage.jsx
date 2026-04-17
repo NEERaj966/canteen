@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import axios from 'axios'
 import jsPDF from 'jspdf'
 import Footer from '../Componants/Footer'
-import { OrderDataContext } from '../Context/OrderContext.jsx'
-import { UserDataContext } from '../Context/UserContext.jsx'
+import { OrderDataContext } from '../Context/OrderDataContext.js'
+import { UserDataContext } from '../Context/UserDataContext.js'
 
 const getStatusClass = (status) => {
   if (status === 'Delivered') return 'border-emerald-200 bg-emerald-50 text-emerald-700'

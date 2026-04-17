@@ -1,20 +1,12 @@
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { UserDataContext } from '../Context/UserContext.jsx'
+import { UserDataContext } from '../Context/UserDataContext.js'
 
 const UserLogin = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [isValid, setIsValid] = useState(false)
-
-  useEffect(() => {
-    if (email.includes('@') && password.length >= 6) {
-      setIsValid(true)
-    } else {
-      setIsValid(false)
-    }
-  }, [email, password])
+  const isValid = email.includes('@') && password.length >= 6
 
   const navigate = useNavigate()
   const { setUser } = useContext(UserDataContext)

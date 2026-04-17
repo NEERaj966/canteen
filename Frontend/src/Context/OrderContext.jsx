@@ -1,24 +1,22 @@
-import React, { createContext, useEffect, useMemo, useState } from 'react'
-
-export const OrderDataContext = createContext()
+import React, { useEffect, useMemo, useState } from 'react'
+import { OrderDataContext } from './OrderDataContext.js'
 
 const CART_STORAGE_KEY = 'canteenCartItems'
 
 const OrderContext = ({ children }) => {
-  const [cartItems, setCartItems] = useState([])
-
-  useEffect(() => {
+  const [cartItems, setCartItems] = useState(() => {
     try {
       const raw = localStorage.getItem(CART_STORAGE_KEY)
-      if (!raw) return
+      if (!raw) return []
       const parsed = JSON.parse(raw)
       if (Array.isArray(parsed)) {
-        setCartItems(parsed)
+        return parsed
       }
     } catch (err) {
       console.log(err)
     }
-  }, [])
+    return []
+  })
 
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems))

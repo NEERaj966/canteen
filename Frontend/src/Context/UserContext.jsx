@@ -1,17 +1,15 @@
-import React, { createContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import axios from 'axios'
-
-export const UserDataContext = createContext()
+import { UserDataContext } from './UserDataContext.js'
 
 const UserContext = ({ children }) => {
   const [user, setUser] = useState(null)
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(() => Boolean(localStorage.getItem('token')))
 
   useEffect(() => {
     const token = localStorage.getItem('token')
     if (!token) return
 
-    setIsLoading(true)
     axios
       .get(`${import.meta.env.VITE_BASE_URL}/api/v1/users/userProfile`, {
         headers: {
