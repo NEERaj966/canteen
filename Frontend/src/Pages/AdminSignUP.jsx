@@ -33,7 +33,7 @@ const AdminSignUP = () => {
     }
 
     const res = await axios.post(`${import.meta.env.VITE_BASE_URL}/api/v1/admins/register`, admin)
-    if (res.status === 200) {
+    if (res.status === 201 || res.status === 200) {
       const data = res.data?.data
       setAdmin(data?.user)
       if (data?.token) {

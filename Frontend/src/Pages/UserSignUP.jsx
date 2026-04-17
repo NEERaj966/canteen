@@ -33,7 +33,7 @@ const UserSignUP = () => {
 
     const res = await axios.post(`${import.meta.env.VITE_BASE_URL}/api/v1/users/register`, NewUser)
 
-    if (res.status === 200) {
+    if (res.status === 201 || res.status === 200) {
       const data = res.data?.data
       setUser(data?.user)
       if (data?.token) {

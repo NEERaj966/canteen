@@ -264,6 +264,8 @@ npm run dev
 
 ## Deployment
 
+For a step-by-step deployment checklist, see `DEPLOYMENT.md`.
+
 ### Backend
 1. Set production environment variables in `Backend/.env`.
 1. Set `CORS_ORIGIN` to your frontend domain (e.g., `https://your-frontend.com`).
