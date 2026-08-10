@@ -61,10 +61,10 @@ const AdminNavbar = () => {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
-            <span className="text-sm font-semibold">CT</span>
+            <span className="text-sm font-semibold">SN</span>
           </div>
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-slate-900">Canteen Admin</p>
+            <p className="text-sm font-semibold text-slate-900">StyleNest Admin</p>
             <p className="text-xs text-slate-500">Operations</p>
           </div>
         </div>
@@ -74,7 +74,7 @@ const AdminNavbar = () => {
             Dashboard
           </Link>
           <Link to="/admin/menu" className="text-sm font-medium text-slate-700 hover:text-purple-700">
-            Menu
+            Products
           </Link>
           <Link to="/admin/orders" className="text-sm font-medium text-slate-700 hover:text-purple-700">
             Orders

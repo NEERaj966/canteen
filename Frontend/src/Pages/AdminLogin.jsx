@@ -42,31 +42,12 @@ const AdminLogin = () => {
               <span className="h-2 w-2 rounded-full bg-amber-500" />
               Admin Portal
             </div>
-            <h1 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
-              Sign in to manage your canteen
+            <h1 className="mt-4 text-3xl font-bold text-slate-900 lg:text-7xl">
+              Behind every great style is a great vision
             </h1>
             <p className="mt-4 max-w-xl text-slate-600">
-              Update menus, pricing, and daily specials for your location.
+              Manage your store with ease. Access real-time updates, track sales, and ensure a seamless experience for your customers.
             </p>
-
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Menu edits</p>
-                <p className="mt-1 text-xs text-slate-600">Change items in real time.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Stock alerts</p>
-                <p className="mt-1 text-xs text-slate-600">Mark items as sold out fast.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Pickup flow</p>
-                <p className="mt-1 text-xs text-slate-600">Coordinate rush-hour slots.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Reports</p>
-                <p className="mt-1 text-xs text-slate-600">Monitor top sellers daily.</p>
-              </div>
-            </div>
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-amber-100/60 sm:p-8">
@@ -113,13 +94,6 @@ const AdminLogin = () => {
                 Sign in
               </button>
             </form>
-
-            <p className="mt-5 text-xs text-slate-500">
-              Need an admin account?{' '}
-              <Link className="font-semibold text-amber-700 hover:text-amber-800" to="/admin/signup">
-                Create one
-              </Link>
-            </p>
           </div>
         </div>
       </div>

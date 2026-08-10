@@ -90,37 +90,18 @@ const UserLogin = () => {
       <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-amber-200/50 blur-3xl" />
       <div className="pointer-events-none absolute -right-20 top-32 h-72 w-72 rounded-full bg-rose-200/40 blur-3xl" />
       <div className="mx-auto flex min-h-screen max-w-6xl items-center px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid w-full gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
+        <div className="grid w-full gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          <div >
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-amber-700">
               <span className="h-2 w-2 rounded-full bg-amber-500" />
               Welcome Back
             </div>
-            <h1 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
-              Sign in to manage your meals
+            <h1 className="mt-4 text-3xl font-bold text-slate-900 lg:text-7xl">
+              Find What You Love, Just a Click Away.
             </h1>
-            <p className="mt-4 max-w-xl text-slate-600">
-              Track your favorites, review pickup slots, and stay updated on the daily menu.
+            <p className="mt-4 max-w-xl text-slate-600 text-lg lg:text-xl">
+              Track your favorites, stay updated on the daily Fashion trends.
             </p>
-
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Quick access</p>
-                <p className="mt-1 text-xs text-slate-600">Jump right back into your plan.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Order history</p>
-                <p className="mt-1 text-xs text-slate-600">See what you loved last week.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Smart reminders</p>
-                <p className="mt-1 text-xs text-slate-600">Never miss a pickup slot.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/80 p-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">Daily specials</p>
-                <p className="mt-1 text-xs text-slate-600">Get alerts for new meals.</p>
-              </div>
-            </div>
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-amber-100/60 sm:p-8">
@@ -130,7 +111,7 @@ const UserLogin = () => {
                 <p className="mt-1 text-sm text-slate-600">Use your email or Google account.</p>
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-900 text-white">
-                <span className="text-xs font-semibold">CT</span>
+                <span className="text-xs font-semibold">SN</span>
               </div>
             </div>
 

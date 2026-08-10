@@ -139,31 +139,6 @@ const AdminHome = () => {
                 Update menu items, monitor orders, and keep inventory under control from one place.
               </p>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">Quick actions</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <button
-                  onClick={() => setIsAdmin((prev) => !prev)}
-                  type="button"
-                  className="rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
-                >
-                  Add menu item
-                </button>
-                <button
-                  type="button"
-                  onClick={fetchDashboardData}
-                  className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  Refresh data
-                </button>
-                <button
-                  type="button"
-                  className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  Create offer
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -309,7 +284,7 @@ const AdminHome = () => {
           </div>
 
           <div className="mt-10 rounded-3xl border border-amber-100 bg-amber-50/70 px-6 py-5">
-            <p className="text-sm font-semibold text-slate-900">Need to update tomorrow's menu?</p>
+            <p className="text-sm font-semibold text-slate-900">Need to update new Fashion items?</p>
             <p className="mt-1 text-xs text-slate-600">Schedule changes now and publish with one click.</p>
           </div>
         </div>
