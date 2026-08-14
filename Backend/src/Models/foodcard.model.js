@@ -52,7 +52,7 @@ const foodCardSchema = new mongoose.Schema(
         category: {
             type: String,
             required: true,
-            enum: ['Women', 'Men', 'Kids', 'Other'],
+            enum: ['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Beverages', 'Other'],
             default: 'Other',
         },
         description: {

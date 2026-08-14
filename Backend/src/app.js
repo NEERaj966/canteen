@@ -36,7 +36,6 @@ import foodCardRouter from './routes/FoodCardRoutes.js'
 import feedbackRouter from './routes/FeedbackRoutes.js'
 import orderRouter from './routes/OrderRoutes.js'
 import stockRouter from './routes/StockRoutes.js'
-import AddressRouter from './routes/AddressRoutes.js'
 
 
 // //routes declaration
@@ -59,7 +58,6 @@ app.use("/api/v1/foodcards", foodCardRouter)
 app.use("/api/v1/feedback", feedbackRouter)
 app.use("/api/v1/orders", orderRouter)
 app.use("/api/v1/stock", stockRouter)
-app.use("/api/v1/addresses", AddressRouter)
 
 app.use((req, _, next) => {
     next(new ApiError(404, `Route ${req.originalUrl} not found`))

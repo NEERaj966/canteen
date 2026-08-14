@@ -6,6 +6,7 @@ import UserSignUP from './Pages/UserSignUP'
 import Home from './Pages/Home'
 import About from './Pages/About'
 import UserLogin from './Pages/UserLogin'
+import AdminSignUP from './Pages/AdminSignUP'
 import AdminLogin from './Pages/AdminLogin'
 import AdminHome from './Pages/AdminHome'
 import AdminProtectedWrapper from './Pages/adminProtectedWrapper'
@@ -17,7 +18,6 @@ import AdminOrders from './Pages/AdminOrders'
 import AdminReports from './Pages/AdminReports'
 import AdminStockLogs from './Pages/AdminStockLogs'
 import Favorites from './Pages/Favorites'
-import Products from './Pages/products'
 
 const App = () => {
   const location = useLocation()
@@ -31,12 +31,13 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/signup" element={<UserSignUP />} />
         <Route path="/login" element={<UserLogin />} />
-        <Route path="/breakfast" element={<Breakfast  />} />
+        <Route path="/breakfast" element={<Breakfast />} />
         <Route path="/lunch" element={<Lunch />} />
-        <Route path="/dinner" element={<Dinner  />} />
+        <Route path="/dinner" element={<Dinner />} />
         <Route path="/orders" element={<OrderPage />} />
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/about" element={<About />} />
+        <Route path="/admin/signup" element={<AdminSignUP />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route
           path="/admin"
@@ -50,7 +51,7 @@ const App = () => {
           path="/admin/menu"
           element={
             <AdminProtectedWrapper>
-              <Products />
+              <AdminHome />
             </AdminProtectedWrapper>
           }
         />

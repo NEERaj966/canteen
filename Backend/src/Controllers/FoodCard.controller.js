@@ -82,124 +82,28 @@ const createFoodCard = asyncHandler(async (req, res) => {
 })
 
 const getFoodCards = asyncHandler(async (req, res) => {
-    // Pagination
-    const page = Math.max(
-        Number(req.query.page) || 1,
-        1
-    );
-
-    const limit = Math.min(
-        Number(req.query.limit) || 12,
-        50
-    );
-
-    const skip = (page - 1) * limit;
-
-    // ----------------------------------------
-    // FILTER
-    // ----------------------------------------
-
-    const filter = {
-        isAvailable: true,
-    };
-
-    // Category filter
-    // Example:
-    // ?category=Women
-    // ?category=Men
-    // ?category=Kids
-
-    if (req.query.category) {
-        filter.category = req.query.category;
-    }
-
-    // ----------------------------------------
-    // GET PRODUCTS + TOTAL COUNT
-    // ----------------------------------------
-
-    const [items, total] = await Promise.all([
-        FoodCard.find(filter)
-            .sort({ createdAt: -1 })
-            .skip(skip)
-            .limit(limit)
-            .lean(),
-
-        FoodCard.countDocuments(filter),
-    ]);
-
-    // ----------------------------------------
-    // HAS MORE
-    // ----------------------------------------
-
-    const hasMore =
-        skip + items.length < total;
-
-    // ----------------------------------------
-    // RESPONSE
-    // ----------------------------------------
+    const items = await FoodCard.find().sort({ createdAt: -1 })
 
     return res.status(200).json(
         new ApiResponse(
             200,
-            {
-                items,
-                pagination: {
-                    page,
-                    limit,
-                    total,
-                    hasMore,
-                },
-            },
-            "Products fetched successfully"
+            items,
+            "Menu items fetched"
         )
-    );
-});
+    )
+})
 
 const getMyFoodCards = asyncHandler(async (req, res) => {
-    const page = Math.max(
-        Number(req.query.page) || 1,
-        1
-    );
-
-    const limit = Math.min(
-        Number(req.query.limit) || 12,
-        50
-    );
-
-    const skip = (page - 1) * limit;
-
-    const filter = {
-        admin: req.admin?._id,
-    };
-
-    const [items, total] = await Promise.all([
-        FoodCard.find(filter)
-            .sort({ createdAt: -1 })
-            .skip(skip)
-            .limit(limit),
-
-        FoodCard.countDocuments(filter),
-    ]);
-
-    const hasMore =
-        skip + items.length < total;
+    const items = await FoodCard.find({ admin: req.admin?._id }).sort({ createdAt: -1 })
 
     return res.status(200).json(
         new ApiResponse(
             200,
-            {
-                items,
-                pagination: {
-                    page,
-                    limit,
-                    total,
-                    hasMore,
-                },
-            },
+            items,
             "Admin menu items fetched"
         )
-    );
-});
+    )
+})
 
 const updateFoodCard = asyncHandler(async (req, res) => {
     const { id } = req.params

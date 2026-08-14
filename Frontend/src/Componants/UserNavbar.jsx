@@ -47,11 +47,11 @@ const UserNavbar = () => {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
-            <span className="text-sm font-semibold">SN</span>
+            <span className="text-sm font-semibold">CT</span>
           </div>
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-slate-900">Fashion</p>
-            <p className="text-xs text-slate-500">Style & Trends</p>
+            <p className="text-sm font-semibold text-slate-900">Canteen</p>
+            <p className="text-xs text-slate-500">Fresh & fast</p>
           </div>
         </div>
 
@@ -88,13 +88,13 @@ const UserNavbar = () => {
             Home
           </Link>
           <Link to="/breakfast" className="text-sm font-medium text-slate-700 hover:text-purple-700">
-            Women
+            Breakfast
           </Link>
           <Link to="/lunch" className="text-sm font-medium text-slate-700 hover:text-purple-700">
-            Men
+            Lunch
           </Link>
           <Link to="/dinner" className="text-sm font-medium text-slate-700 hover:text-purple-700">
-            Kids
+            Dinner
           </Link>
           <Link to="/orders" className="text-sm font-medium text-slate-700 hover:text-purple-700">
             Orders
@@ -169,21 +169,21 @@ const UserNavbar = () => {
               onClick={handleNavClick}
               className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
             >
-              Women
+              Breakfast
             </Link>
             <Link
               to="/lunch"
               onClick={handleNavClick}
               className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
             >
-              Men
+              Lunch
             </Link>
             <Link
               to="/dinner"
               onClick={handleNavClick}
               className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
             >
-              Kids
+              Dinner
             </Link>
             <Link
               to="/orders"

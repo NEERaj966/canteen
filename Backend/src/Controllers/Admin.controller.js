@@ -6,7 +6,7 @@ import { blackListTokenModel } from '../Models/BlackListToken.js'
 
 
 
-const registerAdmin = async (req, res) => {
+const registerAdmin = asyncHandler(async (req, res) => {
 
     // get user details from frontend
     // validation - not empty
@@ -16,21 +16,32 @@ const registerAdmin = async (req, res) => {
     // check for user creation
     // return res
 
-    const fullname = process.env.ADMIN_NAME
-    const email = process.env.ADMIN_EMAIL
-    const password = process.env.ADMIN_PASSWORD
-    const location = process.env.ADMIN_LOCATION
+
+
+    const { fullname, email, password, location } = req.body
+
+    if (!location) {
+        throw new ApiError(400, "Location is  required");
+    }
+
 
 
 
     if (
-        [fullname, email, password , location].some((field) => field?.trim() === "")
+        !fullname?.trim() ||
+        !email?.trim() ||
+        !password?.trim() ||
+        !location?.trim()
     ) {
-        throw new ApiError(400, "All fields are required")
+        throw new ApiError(400, "All fields are required");
     }
 
 
-    const existedAdmin = await Admin.findOne({ email})
+
+    const existedAdmin = await Admin.findOne({ email })
+
+
+
 
 
     if (existedAdmin) {
@@ -40,7 +51,7 @@ const registerAdmin = async (req, res) => {
     const admin = await Admin.create({
         fullname,
         email,
-        password, 
+        password,
         location
     })
 
@@ -62,7 +73,7 @@ const registerAdmin = async (req, res) => {
             },
             "User registered Successfully")
     )
-}
+})
 
 
 const loginAdmin = asyncHandler(async (req, res) => {
@@ -158,12 +169,24 @@ const logoutAdmin = asyncHandler(async (req, res) => {
         .json(new ApiResponse(200, {}, "Admin logged Out"))
 })
 
+const getPublicAdmins = asyncHandler(async (req, res) => {
+    const admins = await Admin.find().select("fullname email location").sort({ createdAt: -1 })
+
+    return res.status(200).json(
+        new ApiResponse(
+            200,
+            admins,
+            "Admin public profiles"
+        )
+    )
+})
 
 
 export {
     registerAdmin,
     loginAdmin,
     logoutAdmin,
-    getAdminProfile
+    getAdminProfile,
+    getPublicAdmins
 
 }
